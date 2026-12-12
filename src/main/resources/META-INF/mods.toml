@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[52,)"
+license = "MIT"
+
+[[mods]]
+  modId = "${mod_id}"
+  version = "${mod_version}"
+  displayName = "${mod_name}"
+  displayTest = "IGNORE_ALL_VERSION"
+  description = "${mod_description}"
+  authors = "${mod_authors}"
+
+    [[dependencies.dualinventory]]
+      modId = "minecraft"
+      mandatory = true
+      versionRange = "[1.21.1,1.21.2)"
+      ordering = "NONE"
+      side = "BOTH"
+
+    [[dependencies.dualinventory]]
+      modId = "forge"
+      mandatory = true
+      versionRange = "[52,)"
+      ordering = "NONE"
+      side = "BOTH"
