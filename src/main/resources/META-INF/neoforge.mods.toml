@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[3,)"
+license = "MIT"
+issueTrackerURL = "https://example.com/issues"
+
+[[mods]]
+modId = "dualinventory"
+version = "1.0.1"
+displayName = "Dual Inventory"
+displayTest = "IGNORE_ALL_VERSION"
+description = "Adds two independently-saved player inventories (A/B) that can be instantly swapped with a keybind."
+authors = "Yaseen_MG"
+
+[[dependencies.dualinventory]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.11.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dualinventory]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.11,)"
+ordering = "NONE"
+side = "BOTH"
