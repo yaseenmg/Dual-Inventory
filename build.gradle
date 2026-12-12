@@ -1,0 +1,72 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.1'
+    id 'maven-publish'
+}
+
+group = 'com.example.dualinventory'
+version = '1.0.1'
+// Full artifact naming: DualInventory-fabric-26.1.2-1.0.0.jar (name-loader-minecraft-modversion).
+base {
+    archivesName = 'DualInventory-fabric-26.1.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    // Mojang ships 26.x unobfuscated, so there is no intermediary/remap step.
+    // The mod source is written against the official Mojang names; Loom remaps it to
+    // intermediary at build time, exactly like any other Fabric mod.
+    mixin {
+        // The modern (non-AP) mixin remapper works with official Mojang mappings.
+        useLegacyMixinAp = false
+    }
+    runs {
+        client {
+            client()
+            ideConfigGenerated = true
+        }
+        server {
+            server()
+            ideConfigGenerated = true
+        }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.1.2'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.155.4+26.1.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : 'dualinventory',
+            'Specification-Vendor'    : 'Yaseen_MG',
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : 'DualInventory',
+            'Implementation-Version'  : project.version,
+            'Implementation-Vendor'   : 'Yaseen_MG'
+        ])
+    }
+}

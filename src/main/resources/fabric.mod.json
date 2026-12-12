@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dualinventory",
+  "version": "${version}",
+  "name": "Dual Inventory",
+  "description": "Adds two independently-saved player inventories (A/B) that can be instantly swapped with a keybind.",
+  "authors": [
+    "Yaseen_MG"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.dualinventory.DualInventoryMod"
+    ],
+    "client": [
+      "com.example.dualinventory.client.DualInventoryClient"
+    ]
+  },
+  "mixins": [
+    "dualinventory.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric-api": "*",
+    "minecraft": "~26.1.2",
+    "java": ">=25"
+  }
+}
