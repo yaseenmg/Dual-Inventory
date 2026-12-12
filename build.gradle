@@ -1,0 +1,55 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'com.example.dualinventory'
+version = '1.0.1'
+// Full artifact naming: DualInventory-neoforge-1.21.1-1.0.0.jar (name-loader-minecraft-modversion).
+base {
+    archivesName = 'DualInventory-neoforge-26.1.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+neoForge {
+    version = '26.1.2.130'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        dualinventory {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'     : 'dualinventory',
+            'Specification-Vendor'    : 'Yaseen_MG',
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : 'DualInventory',
+            'Implementation-Version'  : project.version,
+            'Implementation-Vendor'   : 'Yaseen_MG'
+        ])
+    }
+}
