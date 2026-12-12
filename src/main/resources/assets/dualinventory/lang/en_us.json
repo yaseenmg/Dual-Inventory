@@ -1,0 +1,5 @@
+{
+  "key.category.dualinventory.dualinventory": "Dual Inventory",
+  "key.dualinventory.swap": "Swap Inventory (A/B)",
+  "dualinventory.switched": "Switched to inventory %s"
+}
