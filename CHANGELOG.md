@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.1 (Forge 26.1.2)
+
+- Forge 26.1.2 release.
+- Compatibility with 26.x: EventBus 7, capabilities, `GuiGraphicsExtractor`.
+- Instant A/B inventory swap (main inventory, armor and offhand) bound to Z.
+- Persistent per-player saved data.
+- Saved data copied on death and dimension change.
+- A/B state synced to the client for the [A]/[B] indicator on the inventory screen.
